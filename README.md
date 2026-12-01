@@ -18,7 +18,8 @@ forms (repair sheets, delivery notes, checklists) into their ERP by hand.
 - **Second opinion (model cascade)**: only uncertain fields are re-read "blind" by a second model; agreement turns them green. The targeted second reading costs about half of a full second reading.
 - **Traffic light per field**: 🟢 trusted, 🟡 to check, 🔴 missing or invalid. Confirming a document with yellow or red fields is not allowed.
 - **Human review and audit trail**: Streamlit review app; every correction is logged (field, before, after, user, time) and feeds a learned catalogue.
-- **REST API (FastAPI)** to plug it into an ERP or a maintenance assistant, plus Excel and JSON export for a knowledge base.
+- **REST API (FastAPI)** with API-key authentication and background jobs, to plug it into an ERP or a maintenance assistant; Excel and JSON export for a knowledge base.
+- **Docker packaging** for on-premise installs (`docker compose up -d`), with CI that runs the tests and smoke-tests the container on every push.
 - **Runs on-premise**: models are pluggable (Claude via API, or an open model such as Qwen-VL with LoRA on a local GPU), so confidential documents can stay inside the company.
 
 ## Try it in two minutes (no API key, no cost)
@@ -33,7 +34,7 @@ The demo uses a fictitious company (KYROS) with real handwriting; model readings
 reading errors, so you can watch the catalogue correction, the second opinion and the review flow without any model.
 To measure accuracy on real documents, `misura.py` compares models against a hand-checked test bench (exact fields, exact table cells, share of green fields and how often a green field is actually right, cost per document).
 
-**Stack**: Python, FastAPI, Pydantic, Streamlit, SQLite, pandas, Pillow, pypdfium2, Tesseract, Anthropic API, Qwen-VL / Unsloth (local), pytest.
+**Stack**: Python, FastAPI, Pydantic, Docker, GitHub Actions, Streamlit, SQLite, pandas, Pillow, pypdfium2, Tesseract, Anthropic API, Qwen-VL / Unsloth (local), pytest.
 
 *The rest of this README is in Italian.*
 
@@ -97,6 +98,7 @@ docai/archivio.py             SQLite + immagini: documenti, correzioni (chi/quan
 app.py                        app web di revisione (Streamlit)
 api.py                        API REST (FastAPI) per collegare gestionali, ERP e altri programmi
 tests/test_api.py             test dell'API sulla demo (nessuna chiave, nessun costo)
+Dockerfile, docker-compose.yml immagine e avvio presso il cliente (vedi INSTALLAZIONE.md)
 elabora.py                    elaborazione a lotti da riga di comando
 misura.py                     banco di prova: misura i modelli sui documenti del cliente prima di partire
 ```
@@ -135,17 +137,27 @@ uvicorn api:crea_app --factory --port 8001          # demo; per un cliente: DOCA
 Documentazione interattiva (si prova dal browser): http://localhost:8001/docs
 | Metodo | Percorso | Cosa fa |
 |---|---|---|
-| POST | `/api/documenti` | carica PDF o immagine: classifica, legge, verifica, archivia (salta i doppioni) |
+| POST | `/api/lavori` | mette in coda un PDF o un'immagine e risponde subito con l'id del lavoro (**per i gestionali**) |
+| GET | `/api/lavori/{id}` | stato del lavoro: `in_coda`, `in_corso`, `completato` (con l'esito) o `errore` |
+| POST | `/api/documenti` | come sopra ma aspetta la lettura (documenti singoli, prove) |
 | GET | `/api/documenti?stato=da_rivedere` | elenco documenti |
 | GET | `/api/documenti/{id}` | risultato con il semaforo di ogni campo |
 | GET | `/api/documenti/{id}/pagine/{n}` | immagine della pagina |
 | PUT | `/api/documenti/{id}/revisione` | correzioni dell'operatore e conferma (rifiutata se restano gialli o rossi) |
 | GET | `/api/statistiche` | documenti, % verdi, correzioni, costo |
 | GET | `/api/esporta` | Excel con documenti, righe e registro correzioni |
+| GET | `/api/salute` | stato del servizio (sempre senza chiave) |
 
-Variabili d'ambiente: `DOCAI_PROGETTO`, `DOCAI_ARCHIVIO` (predefiniti: progetto demo e cartella `dati`).
-Esempio: `curl -F "file=@scheda.pdf" http://localhost:8001/api/documenti`
+**Autenticazione**: con `DOCAI_CHIAVI=chiave1,chiave2` ogni chiamata deve avere l'intestazione `X-API-Key`.
+Senza la variabile l'API è aperta (solo per la demo). I documenti in coda vengono letti uno alla volta.
+Variabili d'ambiente: `DOCAI_PROGETTO`, `DOCAI_ARCHIVIO`, `DOCAI_CHIAVI`, `ANTHROPIC_API_KEY`.
+Esempio: `curl -H "X-API-Key: ..." -F "file=@scheda.pdf" http://localhost:8001/api/lavori`
 Test: `python -m pytest tests -q`
+
+## Installazione presso il cliente (Docker)
+`docker compose up -d` avvia l'API (porta 8001) e l'app di revisione (porta 8501); archivio e configurazione del
+cliente restano in cartelle esterne (`dati/`, `config/`). Istruzioni complete in [INSTALLAZIONE.md](INSTALLAZIONE.md).
+La CI su GitHub esegue i test e costruisce e prova il container a ogni push.
 
 ## Export per la knowledge base
 Un file JSON per ogni documento confermato (formato `docai-scheda/1`), letto dal progetto **kb-riparazioni**:

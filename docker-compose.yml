@@ -1,0 +1,38 @@
+# Document AI presso il cliente: API per il gestionale + app di revisione per l'operatore.
+# Avvio:  docker compose up -d        Arresto:  docker compose down        Log:  docker compose logs -f
+#
+# Cartelle accanto a questo file (restano sul PC del cliente, NON dentro il container):
+#   ./dati     archivio (database, immagini delle pagine): va incluso nei backup
+#   ./config   configurazione del cliente: progetto.yaml, tipi di documento, cataloghi
+#   .env       chiavi e impostazioni (copiare .env.esempio in .env)
+# Senza configurazione del cliente parte la demo (DOCAI_PROGETTO=/app/config/progetto_demo.yaml nel .env).
+
+x-comune: &comune
+  image: document-ai:1.1
+  build: .
+  restart: unless-stopped
+  env_file: .env
+  volumes:
+    - ./dati:/dati
+    - ./config:/config:ro
+
+services:
+  api:
+    <<: *comune
+    ports:
+      - "8001:8001"
+
+  revisione:
+    <<: *comune
+    command: >
+      sh -c 'streamlit run app.py --server.headless true --server.port 8501
+             --browser.gatherUsageStats false -- --progetto "$$DOCAI_PROGETTO" --archivio /dati'
+    ports:
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - api

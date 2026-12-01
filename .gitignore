@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .env
 .env*
+!.env.esempio
 *.key
 *.pem
 *.db
