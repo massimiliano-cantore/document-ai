@@ -1,3 +1,40 @@
+# Document AI – reading handwritten business forms with LLMs
+
+**Turns scanned paper forms (handwritten and printed) into verified, structured data, with a per-field confidence light
+so a human only checks what is actually uncertain.** Built for small and mid-sized companies that still re-type paper
+forms (repair sheets, delivery notes, checklists) into their ERP by hand.
+
+![Review screen: handwritten repair sheet on the left, automatic corrections and the one field to check on the right](docs/revisione.png)
+
+## What it does
+- **Ingestion**: PDF, photos and multi-page TIFF; several documents in one PDF are split automatically (front/back pages kept together, blank pages dropped).
+- **Classification**: the document type is recognised by keywords (Tesseract OCR), file name or a cheap LLM.
+- **LLM structured extraction**: a vision model reads the page and returns JSON that follows a per-client YAML schema (fields, table columns, form rules). The prompt is generated from the schema; no code changes are needed for a new form.
+- **Verification**: formats, plausible dates, "ditto" marks, and fuzzy matching against the client's catalogues with typical handwriting confusions (O/0, S/5, I/1...).
+- **Second opinion (model cascade)**: only uncertain fields are re-read "blind" by a second model; agreement turns them green. The targeted second reading costs about half of a full second reading.
+- **Traffic light per field**: 🟢 trusted, 🟡 to check, 🔴 missing or invalid. Confirming a document with yellow or red fields is not allowed.
+- **Human review and audit trail**: Streamlit review app; every correction is logged (field, before, after, user, time) and feeds a learned catalogue.
+- **REST API (FastAPI)** to plug it into an ERP or a maintenance assistant, plus Excel and JSON export for a knowledge base.
+- **Runs on-premise**: models are pluggable (Claude via API, or an open model such as Qwen-VL with LoRA on a local GPU), so confidential documents can stay inside the company.
+
+## Try it in two minutes (no API key, no cost)
+```bash
+pip install -r requirements.txt
+python elabora.py esempi/documenti --progetto config/progetto_demo.yaml --archivio dati
+streamlit run app.py -- --progetto config/progetto_demo.yaml --archivio dati   # review app
+uvicorn api:crea_app --factory --port 8001                                    # REST API, docs at /docs
+python -m pytest tests -q                                                     # tests
+```
+The demo uses a fictitious company (KYROS) with real handwriting; model readings are pre-recorded and include typical
+reading errors, so you can watch the catalogue correction, the second opinion and the review flow without any model.
+To measure accuracy on real documents, `misura.py` compares models against a hand-checked test bench (exact fields, exact table cells, share of green fields and how often a green field is actually right, cost per document).
+
+**Stack**: Python, FastAPI, Pydantic, Streamlit, SQLite, pandas, Pillow, pypdfium2, Tesseract, Anthropic API, Qwen-VL / Unsloth (local), pytest.
+
+*The rest of this README is in Italian.*
+
+---
+
 # Document AI – lettura e revisione di documenti compilati a mano (MVP)
 
 Prodotto per PMI che ricopiano a mano nel gestionale moduli cartacei (schede di riparazione, rapportini,
