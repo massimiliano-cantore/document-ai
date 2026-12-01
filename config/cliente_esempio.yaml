@@ -1,0 +1,54 @@
+# Configurazione di un cliente. Si copia questo file per ogni nuovo cliente e si adatta.
+cliente: "KYROS ACCESS (esempio)"
+documento: "Scheda di riparazione"
+descrizione_documento: >
+  Scheda di riparazione scansionata, 1 o 2 pagine (fronte e retro). Parte stampata (numero riparazione, cliente,
+  articolo, date) e parte scritta a mano dai tecnici (seriale, tempo, firmware, tabella dei componenti, note).
+
+# Campi singoli da estrarre. tipo: testo | data | numero | codice | si_no
+campi:
+  - {nome: riparazione_n, etichetta: "Riparazione n.", tipo: testo, stampato: true}
+  - {nome: data,          etichetta: "Data",           tipo: data,  stampato: true}
+  - {nome: ditta,         etichetta: "Cliente",        tipo: testo, stampato: true, anagrafica: clienti}
+  - {nome: articolo,      etichetta: "Articolo",       tipo: testo, stampato: true}
+  - {nome: prodotto_il,   etichetta: "Prodotto il",    tipo: testo}
+  - {nome: seriale,       etichetta: "Seriale",        tipo: testo, formato: '^[A-Z0-9\-/]{4,20}$'}
+  - {nome: tempo_riparazione, etichetta: "Tempo riparazione (min)", tipo: numero}
+  - {nome: firmware,      etichetta: "Firmware",       tipo: testo, formato: '^[Vv]?\d+(\.\d+)*[A-Z]?$'}
+  - {nome: note,          etichetta: "Note",           tipo: testo, lungo: true}
+
+# Tabella con piu' righe (componenti sostituiti). Lasciare vuoto se il documento non ha tabelle.
+tabella:
+  nome: righe
+  etichetta: "Componenti"
+  colonne:
+    - {nome: codice,      etichetta: "Codice o disegno", tipo: codice, catalogo: ricambi}
+    - {nome: motivo,      etichetta: "Motivo",           tipo: testo}
+    - {nome: descrizione, etichetta: "Descrizione",      tipo: testo, segue: codice}
+    - {nome: pz,          etichetta: "Pz.",              tipo: numero}
+
+# Regole del modulo, scritte in italiano: vengono date al modello.
+regole:
+  - "La tabella puo' continuare sul retro: riporta tutte le righe compilate in ordine."
+  - "Nella colonna Codice spesso c'e' il nome del pezzo sopra e il codice sotto: nel campo codice metti SOLO il codice."
+  - "'n' o le virgolette in una cella significano IDEM: scrivi il valore della riga sopra."
+  - "'/' o un trattino significa campo vuoto: usa null."
+  - "Una tabella vuota e' normale: in quel caso righe = []."
+  - "Trascrivi quello che e' scritto, senza correggere. Se illeggibile scrivi la lettura migliore e mettila in campi_incerti."
+
+# Elenchi di riferimento (CSV o TXT, un valore per riga). Percorsi relativi a questo file.
+cataloghi:
+  ricambi: ../esempi/catalogo_ricambi.txt
+  clienti: ../esempi/clienti.txt
+
+# Modelli. lettore = chi legge tutto; seconda_opinione = chi rilegge solo i documenti con campi gialli (vuoto = nessuno).
+modelli:
+  lettore: {tipo: anthropic, modello: claude-sonnet-5}
+  seconda_opinione: {tipo: anthropic, modello: claude-opus-5-5}
+  # alternativa "in casa":  lettore: {tipo: locale, modello: unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit, lora: /percorso/lora_cliente}
+  # per provare senza chiavi: lettore: {tipo: finto}
+
+semaforo:
+  soglia_catalogo: 0.80      # somiglianza minima per correggere un codice verso il catalogo
+  stacco_catalogo: 0.08      # distacco minimo tra la prima e la seconda voce candidata
+  giallo_se_incerto: true    # campo in campi_incerti del modello -> giallo

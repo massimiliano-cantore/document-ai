@@ -1,0 +1,38 @@
+{
+ "riparazione_n": "26/08",
+ "data": "27/08/2024",
+ "ditta": "LOGISTICA PADANA",
+ "articolo": "90415",
+ "prodotto_il": "11/2018",
+ "seriale": "8027/4634",
+ "aperta_manomessa": "si",
+ "tempo_riparazione": 20,
+ "firmware": null,
+ "note": "NESSUNA ANOMALIA RISCONTRATA. COLLAUDO PRIVO ACCESSORI",
+ "righe": [
+  {
+   "codice": "TIR0012",
+   "descrizione": "TIRANTE",
+   "intervento": "SOSTITUZIONE (MANCANTE)",
+   "pz": 1
+  },
+  {
+   "codice": "TIR0012",
+   "descrizione": "TIRANTE",
+   "intervento": "SOSTITUZIONE (ROTTO)",
+   "pz": 1
+  },
+  {
+   "codice": "CAT3310",
+   "descrizione": "CATENACCIO",
+   "intervento": "SOSTITUZIONE (ROTTO)",
+   "pz": 1
+  },
+  {
+   "codice": "CAV2210",
+   "descrizione": "CAVO",
+   "intervento": "PULIZIA",
+   "pz": 1
+  }
+ ]
+}

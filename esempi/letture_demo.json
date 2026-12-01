@@ -1,0 +1,263 @@
+{
+ "documenti": [
+  {
+   "file": "documenti/scheda_kyros_1.pdf",
+   "prima": {
+    "riparazione_n": "04/12",
+    "data": "06/12/2023",
+    "ditta": "IMPIANTI ROSSETTI",
+    "articolo": "90806",
+    "prodotto_il": null,
+    "seriale": "96I656",
+    "aperta_manomessa": "no",
+    "tempo_riparazione": "20",
+    "firmware": "V7",
+    "righe": [
+     {
+      "codice": "SCA447IN",
+      "descrizione": "SCATOLA NEUTRA",
+      "intervento": "SOSTITUZIONE (MANCANTE)",
+      "pz": 3
+     },
+     {
+      "codice": "CAV22I0",
+      "descrizione": "CAVO",
+      "intervento": "SOSTITUZIONE (BRUCIATO)",
+      "pz": 1
+     },
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "GUA442O",
+      "descrizione": "GUAINA ISOLANTE",
+      "intervento": "SOSTITUZIONE (DEFORMATO)",
+      "pz": 1
+     },
+     {
+      "codice": "SEN4420",
+      "descrizione": "SENSORE MAGNETICO",
+      "intervento": "SOSTITUZIONE (DEFORMATO)",
+      "pz": 1
+     }
+    ],
+    "note": "PRESENTA PISTE INTERROTTE SUL CIRCUITO. REVISIONE GENERALE",
+    "campi_incerti": [
+     "seriale",
+     "righe[0].codice"
+    ]
+   },
+   "seconda": {
+    "riparazione_n": "04/12",
+    "data": "06/12/2023",
+    "ditta": "IMPIANTI ROSSETTI",
+    "articolo": "90806",
+    "prodotto_il": null,
+    "seriale": "961656",
+    "aperta_manomessa": "no",
+    "tempo_riparazione": "20",
+    "firmware": "V7",
+    "righe": [
+     {
+      "codice": "SCA4471N",
+      "descrizione": "SCATOLA NEUTRA",
+      "intervento": "SOSTITUZIONE (MANCANTE)",
+      "pz": 3
+     },
+     {
+      "codice": "CAV2210",
+      "descrizione": "CAVO",
+      "intervento": "SOSTITUZIONE (BRUCIATO)",
+      "pz": 1
+     },
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "GUA4420",
+      "descrizione": "GUAINA ISOLANTE",
+      "intervento": "SOSTITUZIONE (DEFORMATO)",
+      "pz": 1
+     },
+     {
+      "codice": "SEN4420",
+      "descrizione": "SENSORE MAGNETICO",
+      "intervento": "SOSTITUZIONE (DEFORMATO)",
+      "pz": 1
+     }
+    ],
+    "note": "PRESENTA PISTE INTERROTTE SUL CIRCUITO. REVISIONE GENERALE",
+    "campi_incerti": []
+   }
+  },
+  {
+   "file": "documenti/scheda_kyros_2.pdf",
+   "prima": {
+    "riparazione_n": "46/08",
+    "data": "01/08/2023",
+    "ditta": "HOTEL AURORA",
+    "articolo": "90410",
+    "prodotto_il": "07/2017",
+    "seriale": "691784",
+    "aperta_manomessa": "si",
+    "tempo_riparazione": "30",
+    "firmware": null,
+    "righe": [
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "MODIFICA",
+      "pz": 1
+     },
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "MODIFICA (OBSOLETO)",
+      "pz": 3
+     }
+    ],
+    "note": "NON RISCONTRATO DIFETTO LAMENTATO DAL CLIENTE. SI SOSTITUISCE CIRCUITO CON NUOVO.",
+    "campi_incerti": []
+   },
+   "seconda": {
+    "riparazione_n": "46/08",
+    "data": "01/08/2023",
+    "ditta": "HOTEL AURORA",
+    "articolo": "90410",
+    "prodotto_il": "07/2017",
+    "seriale": "691784",
+    "aperta_manomessa": "si",
+    "tempo_riparazione": "30",
+    "firmware": null,
+    "righe": [
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "MODIFICA",
+      "pz": 1
+     },
+     {
+      "codice": "CON1015",
+      "descrizione": "CONNETTORE",
+      "intervento": "MODIFICA (OBSOLETO)",
+      "pz": 3
+     }
+    ],
+    "note": "NON RISCONTRATO DIFETTO LAMENTATO DAL CLIENTE. SI SOSTITUISCE CIRCUITO CON NUOVO.",
+    "campi_incerti": []
+   }
+  },
+  {
+   "file": "documenti/scheda_kyros_3.pdf",
+   "prima": {
+    "riparazione_n": "26/08",
+    "data": "27/08/2024",
+    "ditta": "LOGISTICA PADANA",
+    "articolo": "90415",
+    "prodotto_il": "11/2018",
+    "seriale": "8027/4634",
+    "aperta_manomessa": "si",
+    "tempo_riparazione": "70",
+    "firmware": null,
+    "righe": [
+     {
+      "codice": "TIR0012",
+      "descrizione": "TIRANTE",
+      "intervento": "SOSTITUZIONE (MANCANTE)",
+      "pz": 1
+     },
+     {
+      "codice": "TIR0012",
+      "descrizione": "TIRANTE",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "CAT33I0",
+      "descrizione": "CATENACCIO",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "CAV2210",
+      "descrizione": "CAVO",
+      "intervento": "PULIZIA",
+      "pz": 1
+     }
+    ],
+    "note": "NESSUNA ANOMALIA RISCONTRATA. COLLAUDO. PRIVO ACCESSORI",
+    "campi_incerti": [
+     "tempo_riparazione"
+    ]
+   },
+   "seconda": {
+    "riparazione_n": "26/08",
+    "data": "27/08/2024",
+    "ditta": "LOGISTICA PADANA",
+    "articolo": "90415",
+    "prodotto_il": "11/2018",
+    "seriale": "8027/4634",
+    "aperta_manomessa": "si",
+    "tempo_riparazione": "20",
+    "firmware": null,
+    "righe": [
+     {
+      "codice": "TIR0012",
+      "descrizione": "TIRANTE",
+      "intervento": "SOSTITUZIONE (MANCANTE)",
+      "pz": 1
+     },
+     {
+      "codice": "TIR0012",
+      "descrizione": "TIRANTE",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "CAT3310",
+      "descrizione": "CATENACCIO",
+      "intervento": "SOSTITUZIONE (ROTTO)",
+      "pz": 1
+     },
+     {
+      "codice": "CAV2210",
+      "descrizione": "CAVO",
+      "intervento": "PULIZIA",
+      "pz": 1
+     }
+    ],
+    "note": "NESSUNA ANOMALIA RISCONTRATA. COLLAUDO. PRIVO ACCESSORI",
+    "campi_incerti": []
+   }
+  },
+  {
+   "file": "documenti/ddt_demo.pdf",
+   "ddt": {
+    "numero": "2025/0817",
+    "data": "21/10/2025",
+    "destinatario": "BETA SICUREZZA SPA",
+    "causale": "RESO PER RIPARAZIONE",
+    "colli": "2",
+    "righe": [
+     {
+      "articolo": "9910035",
+      "descrizione": "SERRATURA ELETTRICA",
+      "quantita": "1"
+     },
+     {
+      "articolo": "91OO2",
+      "descrizione": "CENTRALINA",
+      "quantita": "1"
+     }
+    ],
+    "campi_incerti": []
+   }
+  }
+ ]
+}

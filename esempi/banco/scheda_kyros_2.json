@@ -1,0 +1,26 @@
+{
+ "riparazione_n": "46/08",
+ "data": "01/08/2023",
+ "ditta": "HOTEL AURORA",
+ "articolo": "90410",
+ "prodotto_il": "07/2017",
+ "seriale": "691784",
+ "aperta_manomessa": "si",
+ "tempo_riparazione": 30,
+ "firmware": null,
+ "note": "NON RISCONTRATO DIFETTO LAMENTATO DAL CLIENTE. SI SOSTITUISCE CIRCUITO CON NUOVO.",
+ "righe": [
+  {
+   "codice": "CON1015",
+   "descrizione": "CONNETTORE",
+   "intervento": "MODIFICA",
+   "pz": 1
+  },
+  {
+   "codice": "CON1015",
+   "descrizione": "CONNETTORE",
+   "intervento": "MODIFICA (OBSOLETO)",
+   "pz": 3
+  }
+ ]
+}

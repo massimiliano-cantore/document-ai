@@ -1,0 +1,18 @@
+pyyaml
+pillow
+numpy
+pandas
+openpyxl
+pypdfium2
+anthropic
+json-repair
+streamlit
+fastapi
+uvicorn[standard]
+python-multipart
+# solo per i test:
+# pytest
+# httpx
+# facoltativi:
+# pytesseract          # riconoscimento della prima pagina quando un PDF contiene piu' documenti (serve anche tesseract installato)
+# unsloth              # lettore "locale" su GPU (opzione dati in casa)

@@ -1,0 +1,44 @@
+{
+ "riparazione_n": "04/12",
+ "data": "06/12/2023",
+ "ditta": "IMPIANTI ROSSETTI",
+ "articolo": "90806",
+ "prodotto_il": null,
+ "seriale": "961656",
+ "aperta_manomessa": "no",
+ "tempo_riparazione": 20,
+ "firmware": "V7",
+ "note": "PRESENTA PISTE INTERROTTE SUL CIRCUITO. REVISIONE GENERALE",
+ "righe": [
+  {
+   "codice": "SCA4471N",
+   "descrizione": "SCATOLA NEUTRA",
+   "intervento": "SOSTITUZIONE (MANCANTE)",
+   "pz": 3
+  },
+  {
+   "codice": "CAV2210",
+   "descrizione": "CAVO",
+   "intervento": "SOSTITUZIONE (BRUCIATO)",
+   "pz": 1
+  },
+  {
+   "codice": "CON1015",
+   "descrizione": "CONNETTORE",
+   "intervento": "SOSTITUZIONE (ROTTO)",
+   "pz": 1
+  },
+  {
+   "codice": "GUA4420",
+   "descrizione": "GUAINA ISOLANTE",
+   "intervento": "SOSTITUZIONE (DEFORMATO)",
+   "pz": 1
+  },
+  {
+   "codice": "SEN4420",
+   "descrizione": "SENSORE MAGNETICO",
+   "intervento": "SOSTITUZIONE (DEFORMATO)",
+   "pz": 1
+  }
+ ]
+}

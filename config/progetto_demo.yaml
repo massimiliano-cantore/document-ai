@@ -1,0 +1,8 @@
+# Progetto dimostrativo con due tipi di documento. Si avvia senza chiavi API.
+cliente: "KYROS ACCESS (esempio)"
+tipi:
+  scheda_riparazione: cliente_demo.yaml
+  ddt: ddt_demo.yaml
+# Riconoscimento del tipo: 1) parole chiave di ogni configurazione (se c'e' tesseract), 2) nome del file, 3) modello.
+per_nome_file: {scheda: scheda_riparazione, ddt: ddt}
+# classificatore: {tipo: anthropic, modello: claude-haiku-4-5-20251001}   # uso reale: un modello economico decide il tipo

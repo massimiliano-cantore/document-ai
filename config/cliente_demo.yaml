@@ -1,0 +1,92 @@
+# Configurazione dimostrativa: schede di riparazione KYROS (azienda fittizia) compilate a mano.
+# Le letture sono preimpostate (esempi/letture_demo.json): nessuna chiave API, nessun costo.
+# Per l'uso reale sostituire 'modelli' come in cliente_esempio.yaml.
+cliente: KYROS ACCESS (azienda fittizia)
+documento: Scheda di riparazione
+descrizione_documento: Scheda di riparazione scansionata, 2 pagine (fronte e retro). Parte stampata (numero riparazione, cliente, articolo,
+  date) e parte scritta a mano dai tecnici (prodotto il, seriale, tempo, firmware, tabella dei componenti, note sul retro).
+riconoscimento:
+- COPIA RIPARAZIONE
+campi:
+- nome: riparazione_n
+  etichetta: Riparazione n.
+  tipo: testo
+  stampato: true
+- nome: data
+  etichetta: Data
+  tipo: data
+  stampato: true
+- nome: ditta
+  etichetta: Cliente
+  tipo: testo
+  stampato: true
+  anagrafica: clienti
+- nome: articolo
+  etichetta: Articolo
+  tipo: testo
+  stampato: true
+- nome: prodotto_il
+  etichetta: Prodotto il
+  tipo: testo
+- nome: seriale
+  etichetta: Seriale
+  tipo: testo
+  formato: ^[0-9/\-]{4,15}$
+- nome: aperta_manomessa
+  etichetta: Aperta/manomessa (si/no)
+  tipo: si_no
+- nome: tempo_riparazione
+  etichetta: Tempo riparazione (min)
+  tipo: numero
+- nome: firmware
+  etichetta: Firmware
+  tipo: testo
+  formato: ^[Vv]?\d+(\.\d+)*[A-Z]?$
+- nome: note
+  etichetta: Note (retro)
+  tipo: testo
+  lungo: true
+tabella:
+  nome: righe
+  etichetta: Componenti
+  colonne:
+  - nome: codice
+    etichetta: Codice
+    tipo: codice
+    catalogo: ricambi
+  - nome: descrizione
+    etichetta: Descrizione
+    tipo: testo
+    segue: codice          # per lo stesso codice ci si aspetta la stessa descrizione (imparata dalle conferme)
+  - nome: intervento
+    etichetta: Intervento
+    tipo: testo
+  - nome: pz
+    etichetta: Pz.
+    tipo: numero
+regole:
+- 'La tabella puo'' continuare sul retro: riporta tutte le righe compilate in ordine.'
+- 'IDEM: se in una cella ci sono le virgolette o una ''n'' NON completarla tu: scrivi il segno cosi'' com''e'', con l''eventuale testo
+  tra parentesi (es. ''" (ROTTO)'' oppure ''"''). Il programma la completa con la riga sopra.'
+- 'Tempo di riparazione: scrivi solo i minuti come numero (20'' -> 20).'
+- 'Aperta/manomessa: ''si'' se e'' barrata la casella Si, ''no'' se e'' barrata No.'
+- '''/'' o un trattino significa campo vuoto: usa null.'
+- Trascrivi quello che e' scritto, senza correggere. Se illeggibile scrivi la lettura migliore e mettila in campi_incerti.
+cataloghi:
+  ricambi: ../esempi/catalogo_ricambi.txt
+  clienti: ../esempi/clienti.txt
+modelli:
+  lettore:
+    tipo: finto
+    file: ../esempi/letture_demo.json
+    chiave: prima
+    nome: demo-lettore
+  seconda_opinione:
+    tipo: finto
+    file: ../esempi/letture_demo.json
+    chiave: seconda
+    nome: demo-seconda
+semaforo:
+  soglia_catalogo: 0.8
+  stacco_catalogo: 0.08
+  giallo_se_incerto: true

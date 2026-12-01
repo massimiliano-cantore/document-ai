@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env*
+*.key
+*.pem
+*.db
+*.xlsx
+dati/
+dati_reale/
+schede_reali/
+archivio_opera/
+config/cliente_opera.yaml
+.claude/

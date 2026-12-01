@@ -1,0 +1,52 @@
+# Configurazione dimostrativa per i DDT (letture preimpostate, senza chiavi API).
+cliente: KYROS ACCESS (esempio)
+documento: DDT in entrata
+descrizione_documento: Documento di trasporto stampato con eventuali correzioni a mano.
+riconoscimento:
+- DOCUMENTO DI TRASPORTO
+- D.D.T.
+campi:
+- nome: numero
+  etichetta: Numero DDT
+  tipo: testo
+  stampato: true
+- nome: data
+  etichetta: Data
+  tipo: data
+  stampato: true
+- nome: destinatario
+  etichetta: Destinatario
+  tipo: testo
+  anagrafica: clienti
+- nome: causale
+  etichetta: Causale
+  tipo: testo
+- nome: colli
+  etichetta: Colli
+  tipo: numero
+tabella:
+  nome: righe
+  etichetta: Merce
+  colonne:
+  - nome: articolo
+    etichetta: Articolo
+    tipo: codice
+    catalogo: articoli
+  - nome: descrizione
+    etichetta: Descrizione
+    tipo: testo
+  - nome: quantita
+    etichetta: Quantità
+    tipo: numero
+regole:
+- Riporta tutte le righe della merce in ordine.
+- Se un campo non c'e' usa null.
+cataloghi:
+  clienti: ../esempi/clienti.txt
+  articoli: ../esempi/articoli.txt
+modelli:
+  lettore:
+    tipo: finto
+    file: ../esempi/letture_demo.json
+    chiave: ddt
+    nome: demo-lettore
