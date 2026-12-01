@@ -1,5 +1,9 @@
 # Document AI – reading handwritten business forms with LLMs
 
+> **Product version.** The research behind it (synthetic data generator, model comparison, local fine-tuning of
+> Qwen2.5-VL, accuracy measured on 100 test sheets) is in the case study
+> [document-ai-schede-riparazione](https://github.com/massimiliano-cantore/document-ai-schede-riparazione).
+
 **Turns scanned paper forms (handwritten and printed) into verified, structured data, with a per-field confidence light
 so a human only checks what is actually uncertain.** Built for small and mid-sized companies that still re-type paper
 forms (repair sheets, delivery notes, checklists) into their ERP by hand.
